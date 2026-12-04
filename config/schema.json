@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI-Agent-Standards device settings",
+  "type": "object",
+  "required": ["schemaVersion", "archiveRoot"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "archiveRoot": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fully qualified archive directory on this device. The deployment script also checks that the directory can be listed."
+    }
+  }
+}

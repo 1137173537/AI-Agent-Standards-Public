@@ -1,0 +1,4 @@
+/manifest.json text eol=lf
+/config/*.json text eol=lf
+/core/AGENTS.md text eol=lf
+/rules/*.md text eol=lf

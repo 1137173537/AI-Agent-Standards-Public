@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI-Agent-Standards archive task metadata",
+  "type": "object",
+  "required": [
+    "taskName",
+    "startDate",
+    "agents",
+    "status",
+    "archivePath"
+  ],
+  "properties": {
+    "taskName": {
+      "$ref": "#/$defs/label"
+    },
+    "startDate": {
+      "$ref": "#/$defs/date"
+    },
+    "completionDate": {
+      "$ref": "#/$defs/nullableDate"
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/label"
+      }
+    },
+    "status": {
+      "$ref": "#/$defs/label"
+    },
+    "archivePath": {
+      "$ref": "#/$defs/label"
+    },
+    "completedDate": {
+      "$ref": "#/$defs/nullableDate",
+      "description": "Legacy spelling. Use completionDate for new tasks."
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "string",
+      "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "nullableDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "const": ""
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "completionDate"
+      ]
+    },
+    {
+      "required": [
+        "completedDate"
+      ]
+    }
+  ]
+}
