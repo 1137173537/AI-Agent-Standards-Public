@@ -11,6 +11,7 @@ $script:ReleaseFiles = @(
     'rules/git-safety.md'
     'rules/handoff.md'
     'rules/verification.md'
+    'rules/writing.md'
 )
 $script:Utf8 = [System.Text.UTF8Encoding]::new($false, $true)
 

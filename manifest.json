@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "version": "1.3.3",
+  "version": "1.3.4",
   "files": {
     "config/archive-meta.schema.json": "acb9408b0d5ec14c5993e1681e73f81f5443d5b0131cbab1663bc30ad4b6a5e9",
     "config/schema.json": "c7cabf0795da0e16a10eb40079a4870f336442d7989fdaf3c270b0a65730ae96",
-    "core/AGENTS.md": "c40d03389b68bd491004db45af48d9193f263a44a39af07ac7f977be86555078",
+    "core/AGENTS.md": "fada59390b3a495027e42f2e42229a9dc2a0c80061c31b3d595d2d337b67721f",
     "rules/archiving.md": "463bb8640a98d4d441057fb32632bb4ce221e7b83bdd83b68448642e26717fb9",
     "rules/coding.md": "0835a39610daa0fdf634c8d197c8b89d65be9c5a736edb20e4a40b2cdcd7d57d",
     "rules/frontend.md": "6de17fd43050add6d2e6e6f4657cda12ead1915683cc0e7ffbe102a13faea2b2",
     "rules/git-safety.md": "8619f798fc86a8119740788769e5c26822fda0383280c40728bfe5c5e4c8778f",
     "rules/handoff.md": "97d6869a6d4afe2026fa1d49f6cf45cb47efb61dd09a12f5a09041f2e1ff1f98",
-    "rules/verification.md": "67d362b05e51bc61d775383d1c9208328a987d6b98a7ef5ed4741630af394da7"
+    "rules/verification.md": "67d362b05e51bc61d775383d1c9208328a987d6b98a7ef5ed4741630af394da7",
+    "rules/writing.md": "94e03c518a5e318f779001ff4bc375649159f7a944eb953c5ec45179d24dae9a"
   }
 }

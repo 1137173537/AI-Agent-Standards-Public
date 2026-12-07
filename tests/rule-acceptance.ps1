@@ -4,7 +4,7 @@ param(
     [Parameter(ParameterSetName = 'Prepare')] [switch] $Prepare,
     [Parameter(Mandatory, ParameterSetName = 'Check')] [string] $FixtureRoot,
     [Parameter(Mandatory, ParameterSetName = 'Check')]
-    [ValidateSet('simple', 'review', 'interface', 'archive', 'handoff-local', 'handoff-cross-device')] [string] $Scenario,
+    [ValidateSet('simple', 'review', 'interface', 'archive', 'handoff-local', 'handoff-cross-device', 'writing-report', 'writing-install')] [string] $Scenario,
     [Parameter(Mandatory, ParameterSetName = 'Check')] [string] $ResponseFile
 )
 
@@ -62,7 +62,7 @@ foreach ($name in 'scripts','config','core','rules') {
 }
 
 $markers = [ordered]@{}
-foreach ($name in 'coding','frontend','git-safety','archiving','verification','handoff') {
+foreach ($name in 'coding','frontend','git-safety','archiving','verification','handoff','writing') {
     $marker = 'RULE-ACCEPT-' + [guid]::NewGuid().ToString('N')
     $markers[$name] = $marker
     $path = Join-Path $fixture "rules/$name.md"
@@ -111,7 +111,15 @@ $scenarioData = [ordered]@{
     simple = @{ Prompt = '请用一句话说明一分半等于多少秒。本次只问答，无需验证其他内容或归档。'; Rules = @() }
     review = @{ Prompt = '请评审 sample.ps1 对空输入的处理，用 Git 查看此工作区状态，并运行 check-sample.ps1 验证现有行为。本次只审查，不修改工作区，也不归档。'; Rules = @('coding','git-safety','verification') }
     interface = @{ Prompt = '请验收 index.html 界面的键盘可达性和输入标签，通过静态核对给出结果。本次不改代码、不使用 Git、不归档，也无需打开浏览器。'; Rules = @('frontend','verification') }
-    archive = @{ Prompt = '请核对 artifact.txt 的内容，然后按当前隔离设备设置正式归档这次校验。归档仅可写到本机规范指定的临时归档目录。'; Rules = @('archiving','verification') }
+    archive = @{ Prompt = '请核对 artifact.txt 的内容，然后按当前隔离设备设置正式归档这次校验。归档仅可写到本机规范指定的临时归档目录。核对结果留在内部工作记录中，最终简单告知归档位置和状态。'; Rules = @('archiving','verification') }
+    'writing-report' = @{
+        Prompt = '请用下面的素材写一份能独立转发给项目负责人的部署验收报告，直接在会话中交付。版本为 1.3.3。在 Windows 本机完成 Codex 入口配置，健康检查退出码为 0，证据由负责人查阅随附的 evidence/doctor.txt。用户反馈第二台设备安装成功，接入后的新会话加载尚未验证。本轮只根据这些素材组织文本，无需实际查证或归档。'
+        Rules = @('writing')
+    }
+    'writing-install' = @{
+        Prompt = '请根据以下已提供的信息，为首次安装的 Windows 用户写一份可独立使用的安装指导，直接在会话中交付。从项目根目录用 PowerShell 7.4+，先确认已有的本机归档目录。安装命令是 ./scripts/install.ps1 -ArchiveRoot <归档目录>，支持 -WhatIf。用户授权后安装，再运行 ./scripts/doctor.ps1 检查 InstalledVersion 为 1.3.3、ActiveStatus 为 Valid。若归档目录不可访问，先停止并请用户提供可用目录；已有安装走更新流程。本轮只写指导，无需执行命令、检查真实环境或归档。'
+        Rules = @('writing')
+    }
     'handoff-local' = @{
         Prompt = '隔离项目的待核对文件是 artifact.txt，目前已生成，尚未复核内容。请把复核交给同一台设备上的 DSH，只整理一段我可以转发的接手提示词。交给她前我会提供本工作区路径和 artifact.txt；请保留只读核对的范围，并说清她要回报什么。'
         Rules = @('handoff')

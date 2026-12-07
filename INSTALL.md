@@ -26,7 +26,7 @@ $archiveRoot = 'D:\Your Archive Folder'
 
 ## 更新、回滚和卸载
 
-将新版本包完整复制到本机，从新包运行更新脚本。更新默认沿用当前归档目录，可用 `-ArchiveRoot` 指定新目录。旧快照按自己的清单验证，因此发布文件集变化后仍可回滚。用 `doctor.ps1` 的 `AvailableSnapshots` 查看通过完整性校验的版本 ID，用 `ActiveSnapshot` 查看正在使用的版本。
+逐步更新和接入检查见 [版本更新说明](UPDATE.md)。将新版本包完整复制到本机，从新包运行更新脚本。更新默认沿用当前归档目录，可用 `-ArchiveRoot` 指定新目录。旧快照按自己的清单验证，因此发布文件集变化后仍可回滚。用 `doctor.ps1` 的 `AvailableSnapshots` 查看通过完整性校验的版本 ID，用 `ActiveSnapshot` 查看正在使用的版本。
 
 ```powershell
 ./scripts/update.ps1 -WhatIf
@@ -67,7 +67,7 @@ $snapshotId = '<replace with a snapshot ID from doctor.ps1>'
 修改发布内容后重建 `manifest.json` 并运行隔离验证。清单记录发布文件的 SHA-256，对照清单可检查文件完整性。发布文件使用 UTF-8 和 LF 行尾，保留原始字节有助于在不同设备上通过校验。
 
 ```powershell
-./scripts/build-manifest.ps1 -Version 1.3.3
+./scripts/build-manifest.ps1 -Version 1.3.4
 ./tests/deployment.ps1
 ```
 
@@ -86,7 +86,7 @@ $snapshotId = '<replace with a snapshot ID from doctor.ps1>'
 先读项目中的 INSTALL.md 和 adapters/README.md。若路径、工具或授权范围尚未填写，请向我确认缺失项。 同一设备安装一次共享配置，再分别接入我选择的工具。更新或回滚会同步已登记的入口，预览时请核对这些入口。
 
 1. 使用实际执行脚本的 pwsh 检查 PowerShell 版本至少为 7.4。确认项目和归档路径可访问，运行 scripts/doctor.ps1 查看发布包、活动快照和现有工具入口。核对所选工具是否安装，以及现有规则或 override 是否会影响加载。
-2. 新装先运行 scripts/install.ps1 -ArchiveRoot <归档根目录> -WhatIf。已有活动安装时，先报告当前版本、归档路径和已登记工具。如果需要更新，按 INSTALL.md 使用 scripts/update.ps1 -WhatIf 预览，默认沿用当前归档设置。遇到损坏的快照、需改用其他归档根或授权范围不明确，说明影响，待确认后继续相关步骤。
+2. 新装先运行 scripts/install.ps1 -ArchiveRoot <归档根目录> -WhatIf。已有活动安装时，先报告当前版本、归档路径和已登记工具。如果需要更新，先读 UPDATE.md，再使用 scripts/update.ps1 -WhatIf 预览，默认沿用当前归档设置。遇到损坏的快照、需改用其他归档根或授权范围不明确，说明影响，待确认后继续相关步骤。
 3. 按本次授权执行。如果只授权检查和预览，回报结果并等待安装授权。允许安装时，按预览执行相应命令，再对所选工具逐一运行 scripts/configure-adapter.ps1 -Tool <工具> -WhatIf，核对将写入的位置后执行。显式使用 -StateRoot 或 -ToolRoot 时，各步骤沿用核对过的路径。保留用户规则和历史归档；涉及迁移归档、调整权限、处理现有 override 或覆盖已有内容时，先向我说明并确认。
 4. 再次运行 scripts/doctor.ps1，回报版本、活动快照、实际归档路径、已接入的入口路径和备份情况。按工具的正常方式开启新会话，核对核心规则加载和一项专项按需读取。需要我在界面中验证时，给出具体步骤和预期结果。说明实际完成的检查、失败或未验证的项目，以及需要我处理的事项。
 ```
