@@ -2,7 +2,7 @@
 
 本项目为 OpenAI Codex、Cline 和 DeepSeek Harness（DSH）维护一套统一的个人全局工作规范。项目可复制到其他设备。首次部署时，由用户提供本机归档目录并授权安装，部署程序负责检查环境、配置所选工具并验证生效。
 
-目前已有 [v1.3 核心规范](core/AGENTS.md)、六份专项规范和 Windows 本机部署脚本。需要部署时参阅 [Windows 本机部署](INSTALL.md)。Codex、Cline 和 DSH 已支持入口配置和自动同步，并通过了隔离加载验证。已在一台 Windows 设备完成 Codex 和 DSH 的 1.3.3 接入与新会话验证。Cline 的真实模型验收暂缓，详见 [验收记录](tests/RULE-ACCEPTANCE.md)。
+目前已有 [v1.3 核心规范](core/AGENTS.md)、六份专项规范和 Windows 本机部署脚本。需要部署时参阅 [Windows 本机部署](INSTALL.md)。Codex、Cline 和 DSH 已支持入口配置和自动同步，并通过了隔离加载验证。已在一台 Windows 设备完成 Codex 和 DSH 的 1.3.3 接入与新会话验证。用户已用公开版 1.3.3 在两台设备上分别通过不同 Agent 完成部署和验证，跨设备部署验收通过。Cline 的真实模型验收暂缓，详见 [验收记录](tests/RULE-ACCEPTANCE.md)。
 
 ## 使用说明
 
@@ -72,5 +72,3 @@
 默认从活动设备配置读取归档根目录。脚本只扫描归档根的直接子目录，汇总有效的 `meta.json`，按开始日期从新到旧生成 Markdown 表格。首次运行会在 README 中追加带标记的索引区域，以后只替换该区域。旧表格和手写说明会保留，可另行核对和迁移。发现无效元数据、标记异常或有其他索引生成正在运行时，脚本会报错并保留已有 README。
 
 接续已有任务时，见 [跨设备交接规定](rules/handoff.md#跨设备交接同一归档任务)。
-
-下一阶段是在第二台 Windows 设备验证安装、工具接入、新会话加载与回滚。
